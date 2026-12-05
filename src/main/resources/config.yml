@@ -1,0 +1,85 @@
+check-interval-seconds: 5
+cooldown-seconds: 20
+recovery-grace-seconds: 30
+
+# MSPT thresholds (in milliseconds)
+warning-mspt: 15.0
+step1-mspt: 25.0
+step2-mspt: 35.0
+step3-mspt: 45.0
+
+# Smart item clearing settings (in ticks; 20 ticks = 1 second)
+smart-item-clear:
+  min-item-age-ticks: 600
+  max-clear-per-stage: 80
+  protect-named-or-enchanted-items: true
+  protect-keywords:
+    - "ORE"
+    - "INGOT"
+    - "RAW_"
+    - "DIAMOND"
+    - "EMERALD"
+    - "NETHERITE"
+    - "GOLD"
+    - "IRON"
+    - "COPPER"
+    - "COAL"
+    - "LAPIS"
+    - "REDSTONE"
+    - "QUARTZ"
+    - "HELMET"
+    - "CHESTPLATE"
+    - "LEGGINGS"
+    - "BOOTS"
+    - "MACE"
+    - "SPEAR"
+    - "DAGGER"
+    - "SWORD"
+    - "AXE"
+    - "PICKAXE"
+    - "SHOVEL"
+    - "HOE"
+    - "FISH"
+    - "COD"
+    - "SALMON"
+    - "PUFFERFISH"
+    - "TROPICAL"
+  clearable-materials:
+    - "COBBLESTONE"
+    - "COBBLED_DEEPSLATE"
+    - "DIRT"
+    - "COARSE_DIRT"
+    - "ROOTED_DIRT"
+    - "GRAVEL"
+    - "SAND"
+    - "RED_SAND"
+    - "NETHERRACK"
+    - "BLACKSTONE"
+    - "BASALT"
+    - "ANDESITE"
+    - "DIORITE"
+    - "GRANITE"
+    - "TUFF"
+    - "ROTTEN_FLESH"
+    - "BONE"
+    - "SPIDER_EYE"
+    - "STRING"
+    - "GUNPOWDER"
+    - "ARROW"
+    - "FEATHER"
+    - "LEATHER"
+    - "POISONOUS_POTATO"
+
+# Extra commands run on each stage (optional)
+step-1-commands: []
+
+step-2-commands:
+  - "kill @e[type=arrow,limit=40]"
+  - "kill @e[type=experience_orb,limit=40]"
+
+step-3-commands:
+  - "minecraft:gamerule randomTickSpeed 2"
+
+# Command run when MSPT recovers
+recover-commands:
+  - "minecraft:gamerule randomTickSpeed 3"

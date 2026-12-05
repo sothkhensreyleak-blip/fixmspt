@@ -1,0 +1,14 @@
+name: AutoMsptFixer
+version: 1.0.0
+main: com.example.msptfixer.MsptFixerPlugin
+api-version: '1.21'
+description: Automatically monitors MSPT and clears non-important dropped items gradually while protecting important items.
+commands:
+  msptfix:
+    description: Check MSPT status, reload config, or reset mitigation level.
+    usage: /msptfix <status|reload|reset>
+    permission: msptfix.admin
+permissions:
+  msptfix.admin:
+    description: Allows using /msptfix commands
+    default: op
